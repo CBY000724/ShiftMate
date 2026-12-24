@@ -9,9 +9,13 @@
 - 비밀번호 BCrypt, refresh/QR/invite 원문 미저장, 환경변수로 시크릿 주입. 로그에 개인정보/토큰 금지.
 - 시간은 UTC DATETIME(6) 저장·ISO 8601 offset API, KST 업무일. 금액 BigDecimal/DECIMAL(14,2) 및 정의된 rounding. 프론트 계산 금지(표시는 가능).
 - Bean Validation, @RestControllerAdvice, constructor injection(private final), DTO/Entity 분리. JPA N+1 점검. 테스트 실패를 숨기지 않는다.
-## 권장 구조
+## 필수 개발 컨벤션 (팀 공통 기준안, DEC-13 팀 승인 PENDING)
+- 백엔드는 기능(도메인) 중심 패키지 구조(Package by Feature)를 적용한다. 전체 기능을 최상위 controller/service/repository로 묶지 않는다.
 backend/src/main/java/.../{common,auth,store,schedule,attendance,feedback,payroll,statistics}
-각 도메인 controller/service/repository/entity/dto; 인프라 cross-cutting common.
+각 도메인 내부는 controller/service/repository/entity/dto로 책임을 분리한다. 필요한 계층만 생성하고 공통 인프라는 common에 둔다.
+- Controller → Service → Repository 방향을 유지한다. Controller에서 Repository/EntityManager를 직접 호출하거나 업무 로직을 처리하지 않는다. Entity를 API 응답으로 직접 노출하지 않는다.
+- 의존성은 private final 생성자 주입을 사용한다. Lombok 사용이 승인된 경우 @RequiredArgsConstructor를 기본으로 하고, 미승인 시 명시적 생성자를 작성한다. 필드 주입(@Autowired)은 금지한다.
+- 클래스·메서드·DTO 명명 규칙, 도메인 간 공개 서비스 계약, 순환 의존 금지, 테스트 패키지 구조 및 PR 체크 기준은 docs/development-conventions.md를 따른다. 공용 구조 변경은 팀 리뷰 후 적용한다.
 frontend/src/{api,auth,pages,components}; mobile/lib/{api,auth,features}.
 Git main(배포), develop(통합), feature/REQ-xxx-*.
 ## PR/완료

@@ -4,6 +4,7 @@
 
 ## 2. 구조
 React OWNER web, Flutter STAFF app → HTTPS JSON /api/v1 → Java 17 Spring Boot/Security/JPA → MySQL. 비공개 사진 저장, 서버 scheduler. Docker/GitHub Actions; 배포 플랫폼 미정. api/openapi.yaml은 경로·스키마 원본, database/schema.sql은 DDL 원본. 자료형/필수값 검증은 서버 책임.
+백엔드 개발 구조는 도메인 중심 패키지 및 Controller → Service → Repository 계층 분리를 적용하는 팀 공통 기준안으로 정의한다. 세부 규칙은 AGENTS.md 및 docs/development-conventions.md를 참조한다(DEC-13, 팀 승인 PENDING). 기존 DB/API 계약과 P1~P4 담당 범위는 변경하지 않는다.
 
 ## 3. 구현 순서
 - P1: REQ-101~106 인증/권한, 매장, 초대, 근로조건·일정. 가장 먼저 공통 계약 및 2개 점주·직원 fixture.

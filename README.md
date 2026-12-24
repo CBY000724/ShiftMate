@@ -13,6 +13,7 @@
 - docs/ShiftMate_SI_Deliverables.pdf: v0.9 착수·분석·설계 문서 원본.
 - SPEC.md: 구현 우선순위/상태 및 완성 조건.
 - AGENTS.md: 작업 방식, 금지 사항, 패키지 구조.
+- docs/development-conventions.md: 도메인별 패키지, 계층 책임, 명명·의존성 주입·테스트·PR 공통 개발 규칙(DEC-13 팀 승인 대기).
 - api/openapi.yaml: JSON 표현의 YAML 1.2 호환 OpenAPI 3.0.3 계약. Swagger Editor/도구에서 열 수 있음.
 - database/schema.sql: MySQL 8.0.16+ / 8.4 후보, 빈 개발용 DB 기준; 데이터 삭제 명령 없음.
 - database/seed.sql: 가상 계정/업무 fixture. 로그인은 별도의 개발 bootstrap 필요(테스트용 비밀번호 환경변수 해싱).
