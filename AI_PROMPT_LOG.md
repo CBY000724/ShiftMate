@@ -4,6 +4,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | LOG-___ | | | | | | | | NOT_RUN | |
 | LOG-001 | 2026-12-24 (KST) | ChatGPT | v0.9.1 | 공통 설계 규칙 (DEC-13) | 도메인별 패키지·계층·명명·주입·테스트 규칙 명문화 | AGENTS.md, SPEC.md, README.md, docs/architecture.md, docs/decisions.md, docs/development-conventions.md | 사용자 요청 반영; 팀 검토 PENDING | PowerShell Test-Path, Get-Content 및 Select-String 문서 확인 PASS(6개 파일); 애플리케이션/TC NOT_RUN | PENDING |
+| LOG-002 | 2026-12-24 (KST) | ChatGPT | v0.9.1 | 공통 개발 환경 (관련 REQ-101/301, API-101/102/301, TC-101/301; 기능 구현 아님) | develop의 Git 제외 규칙과 비밀값 없는 환경변수 템플릿, 로컬 설정 안내 작성 | .gitignore, .env.example, README.md, AI_PROMPT_LOG.md | 사용자 브랜치 전환; 설정 이름/실행 바인딩 팀 리뷰 PENDING | git check-ignore --no-index -q: 제외 22건/포함 12건 PASS; 비밀값 공란 3건 PASS; git diff --check PASS; 기존 .idea/.gitignore tracked 확인(추적 해제 미수행); 앱 실행/TC NOT_RUN | PENDING |
 
 ## PR 체크
 - [ ] REQ/TC 링크
