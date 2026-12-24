@@ -1,0 +1,359 @@
+{
+  "version": "0.9.1",
+  "status": "NOT_RUN",
+  "cases": [
+    {
+      "id": "TC-101",
+      "requirement": "REQ-101",
+      "title": "정상 가입·로그인 / 비밀번호 오류",
+      "precondition": "새 OWNER email, 유효 비밀번호 환경변수",
+      "action": "POST /auth/signup → /auth/login → 틀린 비밀번호 로그인",
+      "expected": "201 FREE OWNER; 200 tokens; 401 AUTH_001; hash does not equal input",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-102",
+      "requirement": "REQ-102",
+      "title": "OWNER A가 OWNER B 매장 조회",
+      "precondition": "owner A JWT; store 2 is owned by B",
+      "action": "GET /stores/2/attendances?dateFrom=2027-01-01&dateTo=2027-01-31",
+      "expected": "403 AUTH_003; no row changes",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-103",
+      "requirement": "REQ-103",
+      "title": "FREE 두 번째 매장 / 6번째 활성 직원",
+      "precondition": "owner A FREE already has store 1; fill store 1 with 5 active staff",
+      "action": "POST /stores then POST /invitations/accept with valid 6th staff",
+      "expected": "403 AUTH_003 both; active counts remain 1 and 5",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-104",
+      "requirement": "REQ-104",
+      "title": "QR 재발급 전 토큰으로 인증",
+      "precondition": "store 1 eligible schedule; old QR token",
+      "action": "POST /stores/1/qr; POST /schedules/{id}/check-in with previous raw token at exact coordinates",
+      "expected": "200 new QR; 403 ATT_003; no attendance change",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-105",
+      "requirement": "REQ-105",
+      "title": "만료/이미 사용된 초대 코드",
+      "precondition": "expired invite code and used invite code",
+      "action": "POST /invitations/accept for each",
+      "expected": "400 VAL_001 expired; 409 INV_001 used; counts unchanged",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-106",
+      "requirement": "REQ-106",
+      "title": "동일 직원 일정 시간 겹침",
+      "precondition": "member 1 schedule exists at 09:00–15:00 KST",
+      "action": "POST /stores/1/schedules overlap 10:00–16:00 KST",
+      "expected": "409 CONFLICT_001; no work_schedules or attendance inserted",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-107",
+      "requirement": "REQ-103",
+      "title": "한도 직전 2개 등록 동시 실행",
+      "precondition": "FREE store active members 4; two different valid invites/staff",
+      "action": "parallel acceptInvite requests; DB separate connections",
+      "expected": "one 201 one 403; count 5; losing invite remains unused",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-201",
+      "requirement": "REQ-201",
+      "title": "STAFF 자신의 근무표 조회",
+      "precondition": "staff A JWT; schedules for members 1,2,3",
+      "action": "GET /me/schedules date range Jan 2027",
+      "expected": "200 only member1 records",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-202",
+      "requirement": "REQ-202",
+      "title": "101m / 다른 매장 QR",
+      "precondition": "STAFF schedule SCHEDULED and active; QR valid",
+      "action": "check-in at computed Haversine distance >100m; then exact store coordinate with store2 QR",
+      "expected": "403 ATT_002 and ATT_003; lifecycle SCHEDULED",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-203",
+      "requirement": "REQ-203",
+      "title": "중복 출근 / 미출근 퇴근",
+      "precondition": "one WORKING schedule and one SCHEDULED",
+      "action": "check-in WORKING; check-out SCHEDULED with valid location/QR",
+      "expected": "409 ATT_004 and ATT_005; check times unchanged",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-204",
+      "requirement": "REQ-204",
+      "title": "완료 출결 점주 승인",
+      "precondition": "attendance 2 COMPLETED/PENDING; owner A JWT",
+      "action": "PATCH /attendances/2/review decision APPROVE",
+      "expected": "200 APPROVED, reviewed_by=1, reviewed_at set",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-205",
+      "requirement": "REQ-205",
+      "title": "사유 누락 / 정상 요청 후 승인",
+      "precondition": "attendance 2 editable; staff A JWT",
+      "action": "POST correction reason blank → valid reason and proposedOut; OWNER PATCH decision APPROVE",
+      "expected": "400 VAL_001; 201 PENDING; 200 APPROVED; attendance proposedOut and audit saved; review PENDING",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-206",
+      "requirement": "REQ-206",
+      "title": "확정 월 출결 검수·정정 시도",
+      "precondition": "member 1 confirmed Jan payroll locks attendance 1",
+      "action": "PATCH review, POST correction and PATCH existing correction decision",
+      "expected": "409 PAY_001; payroll item and attendance snapshot unchanged",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-207",
+      "requirement": "REQ-203",
+      "title": "동일 일정 동시 출근",
+      "precondition": "schedule SCHEDULED; current valid QR/coordinate",
+      "action": "send two parallel POST check-in requests",
+      "expected": "one 200 one 409 ATT_004; one check-in timestamp",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-301",
+      "requirement": "REQ-301",
+      "title": "필수 유형/내용 누락",
+      "precondition": "staff active store 1",
+      "action": "POST multipart feedback missing category, then missing body",
+      "expected": "400 VAL_001, no feedback or orphan file",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-302",
+      "requirement": "REQ-302",
+      "title": "타 매장 제보 조회·댓글",
+      "precondition": "owner B; feedback1 belongs store1",
+      "action": "GET /feedbacks/1; POST comments",
+      "expected": "403 AUTH_003 both; no comment",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-303",
+      "requirement": "REQ-303",
+      "title": "접수→완료 직접 전이 시도",
+      "precondition": "feedback1 RECEIVED",
+      "action": "PATCH /feedbacks/1/status RESOLVED",
+      "expected": "409 CONFLICT_001; still RECEIVED",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-304",
+      "requirement": "REQ-304",
+      "title": "URGENT 등록 2시간 경과",
+      "precondition": "URGENT RECEIVED; clock advance exactly 2 hours",
+      "action": "execute scheduled alert job once",
+      "expected": "unconfirmed_alert=true, exactly 1 notification to store owner",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-305",
+      "requirement": "REQ-304",
+      "title": "스케줄러 반복/이미 확인 제보",
+      "precondition": "TC-304 result and another IN_REVIEW urgent feedback",
+      "action": "execute scheduled alert twice; then OWNER acknowledge",
+      "expected": "no duplicate; acknowledged false flag, IN_REVIEW item no notification",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-401",
+      "requirement": "REQ-401",
+      "title": "본인 예상 급여 조회",
+      "precondition": "fixture attendance1 APPROVED, attendance2 PENDING",
+      "action": "staff A GET /me/payroll-estimate?month=2027-01",
+      "expected": "estimated=true; gross=84000, excludedCount=1, no DRAFT required",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-402",
+      "requirement": "REQ-402",
+      "title": "승인 1건·미승인 1건 가정산",
+      "precondition": "same fixture plus owner A",
+      "action": "POST /stores/1/payrolls/draft {\"month\":\"2027-01\"}",
+      "expected": "200; member1 DRAFT items only attendance1, attendance2 excluded",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-403",
+      "requirement": "REQ-403",
+      "title": "시급 12,000원, 6시간, 야간 2시간, 가산율 0.5",
+      "precondition": "attendance1 18–24 KST, 12000/hr DEMO_NIGHT; no eligible weekly",
+      "action": "calculate and draft Jan",
+      "expected": "BASE 72000 (360 min), NIGHT 12000 (120 min), net 84000",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-404",
+      "requirement": "REQ-404",
+      "title": "확정 후 재가정산 / 지급 후 재수정",
+      "precondition": "DRAFT member1 with fresh sourceHash",
+      "action": "confirm sourceHash → repeat draft → pay → confirm again",
+      "expected": "200 CONFIRMED, 409 PAY_001, 200 PAID, 409 PAY_001; immutable amounts",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-405",
+      "requirement": "REQ-405",
+      "title": "다른 STAFF 명세서 열람",
+      "precondition": "staff B JWT, member1 CONFIRMED payroll",
+      "action": "GET /payrolls/{member1PayrollId}",
+      "expected": "403 AUTH_003; no payroll data",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-406",
+      "requirement": "REQ-404",
+      "title": "가정산 후 승인 출결 변경 → 확정",
+      "precondition": "member1 DRAFT; approve attendance2 afterwards",
+      "action": "confirm using previous sourceHash",
+      "expected": "409 PAY_002; DRAFT unchanged",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-407",
+      "requirement": "REQ-405",
+      "title": "점주 월별 통계 조회",
+      "precondition": "owner A JWT, both stores have records",
+      "action": "GET /stores/1/statistics?month=2027-01",
+      "expected": "200 results only store1; lateRate null when approvedCompletedCount=0",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-208",
+      "requirement": "REQ-202",
+      "title": "GPS 경계값",
+      "precondition": "독립 fixture; 가상 데이터·고정 Clock·권한 준비",
+      "action": "거리 정확히 100m / 100m+epsilon, 올바른 QR",
+      "expected": "100m 이하 허용, 초과 403 ATT_002; 반올림 전 비교",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-209",
+      "requirement": "REQ-205",
+      "title": "동시 대기 정정",
+      "precondition": "독립 fixture; 가상 데이터·고정 Clock·권한 준비",
+      "action": "같은 attendance에서 두 요청 병렬",
+      "expected": "201 하나, 409 COR_001 하나; generated unique 보장",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-408",
+      "requirement": "REQ-403",
+      "title": "휴게와 자정 교차",
+      "precondition": "독립 fixture; 가상 데이터·고정 Clock·권한 준비",
+      "action": "22:00~02:00 실근무, 23:30~00:30 휴게, 시급 12000",
+      "expected": "BASE 36000, NIGHT 18000, gross 54000, start month 귀속",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-409",
+      "requirement": "REQ-403",
+      "title": "주휴 시연",
+      "precondition": "독립 fixture; 가상 데이터·고정 Clock·권한 준비",
+      "action": "월~일 예정 900분, 전부 승인 완료, 12000/hr, 일요일 속한 월",
+      "expected": "weeklyMinutes=180, WEEKLY 36000; 하나라도 미승인 시 0",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-410",
+      "requirement": "REQ-404",
+      "title": "정정과 확정 병렬",
+      "precondition": "독립 fixture; 가상 데이터·고정 Clock·권한 준비",
+      "action": "동일 member DRAFT, 정정 신청과 confirm 병렬",
+      "expected": "정정 먼저면 PAY_002; 확정 먼저면 PAY_001; 원본 일관",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-411",
+      "requirement": "REQ-404",
+      "title": "확정 월 새 일정",
+      "precondition": "독립 fixture; 가상 데이터·고정 Clock·권한 준비",
+      "action": "Jan CONFIRMED, OWNER 일정 등록 Jan",
+      "expected": "409 PAY_001, 일정/출결 미생성",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-412",
+      "requirement": "REQ-403",
+      "title": "금액 절사 및 공제",
+      "precondition": "독립 fixture; 가상 데이터·고정 Clock·권한 준비",
+      "action": "시연 gross 84000, DEMO_CUSTOM 3.3%",
+      "expected": "deduction 2772; net 81228, 세무 의미 없음",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-306",
+      "requirement": "REQ-301",
+      "title": "사진 크기 제한",
+      "precondition": "독립 fixture; 가상 데이터·고정 Clock·권한 준비",
+      "action": "6개 사진 또는 5MiB 초과 파일",
+      "expected": "400 VAL_001 or 413 FILE_001; no row/orphan",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "TC-108",
+      "requirement": "REQ-106",
+      "title": "계약 기간 중복",
+      "precondition": "독립 fixture; 가상 데이터·고정 Clock·권한 준비",
+      "action": "member1 valid_from 2027-01-15, 기존 open-ended contract",
+      "expected": "409 CONFLICT_001; 계약 추가 없음",
+      "status": "NOT_RUN"
+    }
+  ],
+  "integration": [
+    {
+      "id": "IT-01",
+      "scenario": "OWNER 가입/로그인, 매장/QR, 초대 수락, 계약/배정",
+      "expected": "소속과 계약·일정의 FK 일치; STAFF 자기 일정 확인",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "IT-02",
+      "scenario": "출근/퇴근 → OWNER 승인 → 가정산",
+      "expected": "승인 완료 건만 항목에 포함",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "IT-03",
+      "scenario": "정정 요청 및 승인→재검수→가정산→확정→지급→STAFF 명세",
+      "expected": "스냅샷 및 잠금 유지, 확정 뒤 정정 409",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "IT-04",
+      "scenario": "URGENT 제보→Clock+2h→scheduler→웹 답변/상태 완료",
+      "expected": "알림 1건, 상태·댓글 확인",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "IT-05",
+      "scenario": "두 OWNER 매장 교차, STAFF 타 근태/이슈/명세 접근",
+      "expected": "권한 위반 403 및 데이터 무변경",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "IT-06",
+      "scenario": "동시 등록 한도·출근·정정/급여 확정 실행",
+      "expected": "데이터 제약과 잠금 일관성",
+      "status": "NOT_RUN"
+    }
+  ]
+}

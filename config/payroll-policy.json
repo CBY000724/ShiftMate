@@ -1,0 +1,31 @@
+{
+  "version": "vdemo-1",
+  "purpose": "교육 시연 전용; 법정 산정 검증 없음",
+  "timezone": "Asia/Seoul",
+  "currency": "KRW",
+  "moneyRounding": "HALF_UP_0",
+  "minutesRounding": "FLOOR",
+  "nightStart": "22:00",
+  "nightEnd": "06:00",
+  "weekStarts": "MONDAY",
+  "weeklyMinScheduledMinutes": 900,
+  "weeklyEligibility": "ALL_SCHEDULED_COMPLETED_AND_APPROVED",
+  "weeklyMaxHours": 8,
+  "weeklyHoursDivisor": 5,
+  "weeklyMonthAllocation": "WEEK_END_DATE",
+  "attendanceMonthAllocation": "SCHEDULE_START_DATE",
+  "policies": {
+    "DEMO_BASIC": {
+      "nightPremiumRate": "0",
+      "deductionRate": "0"
+    },
+    "DEMO_NIGHT": {
+      "nightPremiumRate": "0.5",
+      "deductionRate": "0"
+    },
+    "DEMO_CUSTOM": {
+      "nightPremiumRate": "0.5",
+      "deductionRate": "0.033"
+    }
+  }
+}
