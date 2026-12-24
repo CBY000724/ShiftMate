@@ -46,6 +46,8 @@ bash ./gradlew build
 
 Java 21 전환 검증(2026-12-24 KST): 기본 Gradle 캐시는 접근 권한 오류로 사용 불가하여 임시 `GRADLE_USER_HOME`에 기존 캐시를 복사한 후 JDK 21.0.2에서 `gradlew.bat --version` 및 `gradlew.bat --offline --no-daemon javaToolchains clean build`를 실행했다. Wrapper/daemon JDK 21 확인, `compileJava`, `bootJar`, `compileTestJava` PASS; 클래스 major version 65 확인. `test` 단계에서 Java attach pipe 접근 권한 오류가 발생해 대기 후 중단했다(전체 build/test PASS 아님). 실제 DB·업무 API·배포 검증 NOT_RUN. 팀원의 일반 개발 환경에서 `gradlew.bat clean build` 재검증 필요.
 
+Java 21 전체 재검증(2026-12-24 KST): 임시 `GRADLE_USER_HOME` 및 기존 캐시를 읽기 전용으로 사용(`GRADLE_RO_DEP_CACHE`). 이전 attach 접근 오류를 피하기 위해 임시 Gradle init 스크립트에서 `Test` JVM에 실행 시점 classpath의 `mockito-core-5.17.0.jar`를 `-javaagent`로 지정했다. 프로젝트 빌드 설정·소스·테스트 코드는 변경하지 않았다. `gradlew.bat --offline --no-daemon -I $init clean build --stacktrace` 결과 `BUILD SUCCESSFUL in 52s`(8 tasks executed, exit 0), `contextLoads()` 1건 PASS / 실패·오류·스킵 0, major version 65 및 bootJar 확인. 일반 개발 환경의 별도 init 스크립트 없는 `clean build` 재현은 미검증이며 실제 MySQL·업무 TC·배포는 NOT_RUN.
+
 ## 환경 설정 및 실행 제한
 
 - 루트 README의 `.env.example`을 사용해 서버 실행 환경변수를 지정한다. `.env`를 자동 읽지 않으며 실제 값을 Git에 올리지 않는다.

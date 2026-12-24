@@ -1,7 +1,7 @@
 # ShiftMate | SI 산출물 + AI 구현 계약
 **설계 기준 v0.9.1 · 3주 · 4인 · 개발 착수용 / 승인 대기**
 
-소상공인 근태·소통·급여 관리 웹(OWNER) 및 앱(STAFF). 이 저장소는 SI 명세와 초기 백엔드 개발 골격을 포함한다. 실제 업무 기능은 아직 구현하지 않았다.
+소상공인 근태·소통·급여 관리 웹(OWNER) 및 앱(STAFF). 이 저장소는 SI 명세와 초기 백엔드·React 프론트엔드 개발 골격을 포함한다. 실제 업무 기능은 아직 구현하지 않았다.
 
 ## 사용 순서
 1. 팀 전체가 docs/decisions.md의 제안 정책을 검토하고 승인 여부 기록.
@@ -28,14 +28,14 @@ Java 21 LTS (DEC-01, 팀 승인 PENDING) / Spring Boot 3.5 계열 제안 / Sprin
 
 ## 로컬 개발 환경 준비
 
-현재는 환경 설정 템플릿과 백엔드 기본 프로젝트를 제공한다. 프론트엔드·앱 실행 코드, Docker 설정 및 업무별 환경변수 바인딩은 후속 단계에서 구현하고 검증한다. 포트·DB명·애플리케이션 환경변수 이름은 로컬 개발용 기준안이며 팀 리뷰 후 확정한다. 백엔드 버전·패키지 및 빌드·테스트 방법은 [backend/README.md](backend/README.md)를 참조한다.
+현재는 환경 설정 템플릿과 백엔드·React 프론트엔드 기본 프로젝트를 제공한다. Flutter 앱 실행 코드, Docker 설정 및 업무별 환경변수 바인딩은 후속 단계에서 구현하고 검증한다. 포트·DB명·애플리케이션 환경변수 이름은 로컬 개발용 기준안이며 팀 리뷰 후 확정한다. 백엔드 버전·패키지 및 빌드·테스트 방법은 [backend/README.md](backend/README.md), React 초기 프로젝트와 실행 방법은 [frontend/README.md](frontend/README.md)를 참조한다.
 
 1. `develop` 브랜치에서 작업한다. 기능별 개발은 `feature/REQ-xxx-*` 브랜치를 사용한다.
 2. 저장소 루트의 `.env.example`을 각자 `.env`로 복사한다(Git Bash: `cp .env.example .env`, PowerShell: `Copy-Item .env.example .env`). 개인 환경변수 파일은 Git에 커밋하지 않는다.
 3. 전용 로컬 MySQL 데이터베이스(예: `shiftmate`)와 계정을 준비하고, 데이터베이스 연결 정보 및 본인의 비밀번호를 지정한다. 운영 DB 또는 기존 데이터가 있는 DB에 `schema.sql`이나 `seed.sql`을 실행하지 않는다.
 4. JWT 시크릿은 인증 구현에서 선택한 서명 알고리즘의 요구사항을 충족하는 암호학적으로 안전한 무작위 값으로 로컬에서 생성한다. 비밀번호·JWT 시크릿은 기본값으로 제공하지 않으며 실행 코드에서는 필수 시크릿 누락 시 시작을 거부하도록 구현한다.
 5. Spring Boot는 루트 `.env` 파일을 자동으로 읽지 않는다. 실제 실행 시 IDE Run Configuration 또는 실행 셸/배포 환경의 **환경변수**로 서버 설정을 전달한다. 이후 Docker 구성 시 명시적으로 필요한 변수만 전달한다. `.env.example`은 복사 양식일 뿐 실행 설정이 아니다.
-6. React에는 공개 API 주소만 별도로 설정한다(Vite 채택 시 `frontend/.env.local`에 `VITE_API_BASE_URL=http://localhost:8080/api/v1`). Flutter도 실행 대상에서 접근 가능한 공개 API 주소만 개발 실행 설정으로 전달한다. 실제 기기와 에뮬레이터의 localhost는 개발 PC가 아닐 수 있으므로 환경에 맞는 주소를 사용한다. 서버 시크릿을 프론트엔드나 Flutter 코드·빌드에 포함하지 않는다.
+6. React에는 공개 API 주소만 별도로 설정한다(Vite 초기 설정: `frontend/.env.local`에 `VITE_API_BASE_URL=http://localhost:8080/api/v1`). Flutter도 실행 대상에서 접근 가능한 공개 API 주소만 개발 실행 설정으로 전달한다. 실제 기기와 에뮬레이터의 localhost는 개발 PC가 아닐 수 있으므로 환경에 맞는 주소를 사용한다. 서버 시크릿을 프론트엔드나 Flutter 코드·빌드에 포함하지 않는다.
 
 | 환경변수 | 용도 | 예시/설정 방식 |
 | --- | --- | --- |

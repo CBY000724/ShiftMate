@@ -1,0 +1,35 @@
+:root {
+  font-family: system-ui, 'Malgun Gothic', sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+.setup-page {
+  width: min(100% - 32px, 640px);
+  margin: 64px auto;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #dbe2ed;
+  border-radius: 12px;
+}
+
+.setup-page h1 {
+  margin: 0 0 16px;
+}
+
+.setup-page p {
+  line-height: 1.65;
+  margin: 8px 0;
+}
