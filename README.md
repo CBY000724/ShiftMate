@@ -1,7 +1,7 @@
 # ShiftMate | SI 산출물 + AI 구현 계약
 **설계 기준 v0.9.1 · 3주 · 4인 · 개발 착수용 / 승인 대기**
 
-소상공인 근태·소통·급여 관리 웹(OWNER) 및 앱(STAFF). 이 저장소는 **구현 코드가 아닌 명세 패키지**다.
+소상공인 근태·소통·급여 관리 웹(OWNER) 및 앱(STAFF). 이 저장소는 SI 명세와 초기 백엔드 개발 골격을 포함한다. 실제 업무 기능은 아직 구현하지 않았다.
 
 ## 사용 순서
 1. 팀 전체가 docs/decisions.md의 제안 정책을 검토하고 승인 여부 기록.
@@ -24,11 +24,11 @@
 - VALIDATION.md: 패키지 자체 검증 범위.
 
 ## 기술
-Java 17 / Spring Boot 3.5 계열 제안 / Spring Security / JPA / MySQL / React / Flutter / Swagger / Docker / GitHub Actions. 정확한 patch·Node/Flutter 버전·배포 AWS/Render는 팀 합의 후 lockfile 기록.
+Java 21 LTS (DEC-01, 팀 승인 PENDING) / Spring Boot 3.5 계열 제안 / Spring Security / JPA / MySQL / React / Flutter / Swagger / Docker / GitHub Actions. 정확한 patch·Node/Flutter 버전·배포 AWS/Render는 팀 합의 후 lockfile 기록.
 
 ## 로컬 개발 환경 준비
 
-현재는 환경 설정 템플릿만 제공한다. 백엔드·프론트엔드·앱 실행 코드, Docker 설정 및 환경변수 바인딩은 초기 프로젝트 구성 시 구현하고 검증한다. 포트·DB명·애플리케이션 환경변수 이름은 로컬 개발용 기준안이며 팀 리뷰 후 확정한다.
+현재는 환경 설정 템플릿과 백엔드 기본 프로젝트를 제공한다. 프론트엔드·앱 실행 코드, Docker 설정 및 업무별 환경변수 바인딩은 후속 단계에서 구현하고 검증한다. 포트·DB명·애플리케이션 환경변수 이름은 로컬 개발용 기준안이며 팀 리뷰 후 확정한다. 백엔드 버전·패키지 및 빌드·테스트 방법은 [backend/README.md](backend/README.md)를 참조한다.
 
 1. `develop` 브랜치에서 작업한다. 기능별 개발은 `feature/REQ-xxx-*` 브랜치를 사용한다.
 2. 저장소 루트의 `.env.example`을 각자 `.env`로 복사한다(Git Bash: `cp .env.example .env`, PowerShell: `Copy-Item .env.example .env`). 개인 환경변수 파일은 Git에 커밋하지 않는다.
