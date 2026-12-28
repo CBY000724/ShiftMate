@@ -1,0 +1,64 @@
+# Local environment files (keep templates)
+.env
+.env.*
+!.env.example
+!.env.*.example
+.envrc
+
+# IDE / editor / OS
+.idea/
+.vscode/
+*.iml
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Java / Gradle / Maven generated output (keep wrappers and lockfiles)
+.gradle/
+build/
+target/
+out/
+*.class
+
+# React / Node generated output
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Flutter / Dart generated output and Android local settings
+.dart_tool/
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+local.properties
+key.properties
+*.apk
+*.aab
+*.ipa
+
+# Private keys, signing material, and local credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Runtime files, private uploaded photos, and backups
+*.log
+logs/
+uploads/
+**/storage/private/
+**/storage/uploads/
+*.pid
+*.tmp
+*.bak
+
+# Preserve database/schema.sql, database/seed.sql, API contracts,
+# approved config templates, project documents and dependency lockfiles.
