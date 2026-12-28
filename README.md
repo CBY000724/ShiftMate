@@ -24,7 +24,7 @@
 - VALIDATION.md: 패키지 자체 검증 범위.
 
 ## 기술
-Java 17 / Spring Boot 3.5 계열 제안 / Spring Security / JPA / MySQL / React / Flutter / Swagger / Docker / GitHub Actions. 정확한 patch·Node/Flutter 버전·배포 AWS/Render는 팀 합의 후 lockfile 기록.
+Java 21 LTS (DEC-01, 팀 승인 PENDING) / Spring Boot 3.5 계열 제안 / Spring Security / JPA / MySQL / React / Flutter / Swagger / Docker / GitHub Actions. 정확한 patch·Node/Flutter 버전·배포 AWS/Render는 팀 합의 후 lockfile 기록.
 
 ## AI에게 보내는 첫 요청
 > AGENTS.md와 SPEC.md를 읽고 담당 파트의 요구사항·OpenAPI·SQL·TC를 대조하라. 먼저 구현 계획과 계약 충돌을 보고하라. 승인된 범위 내에서 REQ 단위로 작업하라. 기존 파일을 읽은 뒤 변경하고 테스트를 실행하라. 실패 또는 미실행을 숨기지 말고 AI_PROMPT_LOG.md에 기록하라. 명세 변경이 필요하면 CR을 제안하고 승인 전 임의 변경하지 마라.

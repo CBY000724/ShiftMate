@@ -13,3 +13,5 @@
 - [ ] 우연한 성공 아닌 경계/동시성 검사
 - [ ] 로그/스크린샷 증빙 및 잔여 결함
 - [ ] CR/DEC 승인 기록
+
+| LOG-20261228-JAVA21-SYNC | 2026-12-28 (KST) | ChatGPT / GitHub | v0.9.1 | 공통 개발 환경 (DEC-01/13/14; P1~P4, REQ-101~405; API/TC 계약 변경 없음) | 사용자 요청 및 동기화 작업 허가에 따라 main의 Java 21 표기 정합성 수정안을 별도 브랜치로 준비하고 develop → 기능 브랜치 동기화 PR #1~#4 생성 | README.md, SPEC.md, docs/architecture.md, docs/decisions.md, AI_PROMPT_LOG.md (main 문서 PR 범위); 기능 PR은 develop 기존 38개 파일 | 팀 리뷰 PENDING; 승인되지 않은 DEC 상태 및 과거 검증 기록 유지; 직접 main 변경·병합 없음 | git status --short: 변경 없음; git grep 및 GitHub compare (main/기능 브랜치 4커밋 이전, 독립 커밋 없음) PASS; develop toolchain/release/daemon 21 확인 PASS; 문서 수정안 4개 행 대조 PASS; 앱 테스트/업무 TC/DB/배포 NOT_RUN | PENDING |

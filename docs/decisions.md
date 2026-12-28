@@ -3,7 +3,7 @@ PDF v0.9의 업무 의도를 유지하되 구현 가능성을 위해 상세화�
 
 | ID | 제안 내용 | 이유/영향 | 상태 |
 | --- | --- | --- | --- |
-| DEC-01 | Spring Boot 3.5 계열 JPA, MySQL 8.0.16+/8.4 | CHECK 제약, JPA 일원화; 패치 버전 팀 결정 | PENDING |
+| DEC-01 | Java 21 LTS (개발·빌드·테스트·실행), Spring Boot 3.5 계열 JPA, MySQL 8.0.16+/8.4 | 사용자 요청에 따른 Java 17 → 21 기준 변경; CHECK 제약, JPA 일원화; 패치 버전 팀 결정 | PENDING |
 | DEC-02 | KST 일정 시작일 기준 정산 월, 자정 교차 근무 전부 시작 월에 귀속; 주휴는 주 종료일 월 | 단일 출결 잠금 모델. 실제 급여 정책 아님 | PENDING |
 | DEC-03 | QR 매장 고정 무작위 토큰, 재발급 시 이전 해시 폐기. GPS 서버 Haversine | MVP; 위치 위조 완전 방지 아님 | PENDING |
 | DEC-04 | 초대 일회용 24시간, 활성 직원만 한도; 퇴사는 비활성. PRO→FREE 한도 초과 시 변경 거부 | 등록 원자성; 요금 변경은 MVP 운영 설정 | PENDING |
