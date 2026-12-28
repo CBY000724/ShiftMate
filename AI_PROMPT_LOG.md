@@ -13,6 +13,8 @@
 
 | LOG-006 | 2026-12-24 (KST) | ChatGPT | v0.9.1 | 공통 React 초기 환경 (관련 REQ-101/102, API-101/102, SCR-01, TC-101/102; 기능 미구현) | OWNER 웹 Vite/React/JavaScript 초기 골격, 공개 API 주소 설정 및 폴더 구조 적용; Node/React/Vite 버전 후보 및 lockfile 지정 | frontend/ (14개 파일), README.md, AI_PROMPT_LOG.md | 사용자 요청 반영; 버전 및 의존성 팀 리뷰 PENDING; API/DB 변경 없음 | Node 24.22.3/npm 11.19.1; 기존 npm 캐시 사본에서 npm install --offline --cache $cache --no-audit --no-fund PASS; npm run build PASS(Vite 8.3.8, dist 생성), npm ls --depth=0 PASS, lockfile v3 및 직접 버전 대조 PASS, API 설정 node --check PASS, dev server / 및 /src/main.jsx HTTP 200 PASS, Git 제외 규칙 및 git diff --check PASS; 브라우저 렌더링/일반 npm ci/감사/API/업무 TC NOT_RUN | PENDING |
 
+| LOG-007 | 2026-12-28 (KST) | ChatGPT | v0.9.1 | 공통 AI 운영 기준 (DEC-14 신규 제안, 기능 구현 아님) | L1/L2/L3 권한, 작업 절차, 중단 조건, 검증 및 하위 AGENTS 5개 개정 패치 작성 | AGENTS.md, backend/frontend/api/database/tests 각 AGENTS.md, docs/decisions.md, README.md, AI_PROMPT_LOG.md | 사용자 요청 반영; 팀 승인·실제 적용 별도 | git apply --check PASS(현재 develop 기준, 실제 적용 안 함), 업무 TC/앱 빌드 NOT_RUN(문서 작업) | PENDING |
+
 ## PR 체크
 - [ ] REQ/TC 링크
 - [ ] API/DB 계약과 실제 구현 일치

@@ -56,6 +56,12 @@ Java 21 LTS (DEC-01, 팀 승인 PENDING) / Spring Boot 3.5 계열 제안 / Sprin
 - `.gitignore`는 이미 Git에 등록된 파일을 자동으로 추적 해제하지 않는다. `git status --short`와 `git ls-files`를 먼저 확인한 후 필요한 경우 팀 리뷰를 거쳐 해당 파일만 인덱스에서 제거한다. 로컬 파일을 삭제하지 않는다.
 - 민감정보는 Git에 올리기 전에 직접 확인한다. `.gitignore`는 보안 검증의 대체 수단이 아니다.
 
+## AI 개발 통제 (DEC-14, 팀 승인 PENDING)
+- 루트 [AGENTS.md](AGENTS.md)가 전체 작업 규칙과 AI 권한 등급을 정의한다. 하위 경로별 지침: [Backend](backend/AGENTS.md), [Frontend](frontend/AGENTS.md), [API](api/AGENTS.md), [DB](database/AGENTS.md), [Tests](tests/AGENTS.md).
+- 담당 범위 내 구현·검증(L1)은 자율 수행, 공용 계약·환경·다른 파트·Git 기록 변경(L2)은 사전 승인, 보안/테스트/이력 우회(L3)는 자율 수행 금지. 팀 정책 승인과 개인 작업 요청을 구분한다.
+- mobile은 초기화 시 전용 지침 추가. 기존 프로젝트에 없는 도메인 폴더는 미리 생성하지 않는다.
+- AGENTS는 지시 체계이며 기술적 강제 장치가 아니다. CODEOWNERS, 브랜치 보호, CI는 관리자/팀 합의 후 개별 설정한다.
+
 ## AI에게 보내는 첫 요청
 > AGENTS.md와 SPEC.md를 읽고 담당 파트의 요구사항·OpenAPI·SQL·TC를 대조하라. 먼저 구현 계획과 계약 충돌을 보고하라. 승인된 범위 내에서 REQ 단위로 작업하라. 기존 파일을 읽은 뒤 변경하고 테스트를 실행하라. 실패 또는 미실행을 숨기지 말고 AI_PROMPT_LOG.md에 기록하라. 명세 변경이 필요하면 CR을 제안하고 승인 전 임의 변경하지 마라.
 
