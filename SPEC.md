@@ -3,7 +3,7 @@
 사장님은 매장·인력·출결·제보·급여를 관리하고 직원은 앱으로 출퇴근/정정/제보 및 자기 급여 확인. 4인, 15작업일. 실제 결제, 송금, 세무/보험 신고, POS, 채용, 고객 리뷰 제외.
 
 ## 2. 구조
-React OWNER web, Flutter STAFF app → HTTPS JSON /api/v1 → Java 17 Spring Boot/Security/JPA → MySQL. 비공개 사진 저장, 서버 scheduler. Docker/GitHub Actions; 배포 플랫폼 미정. api/openapi.yaml은 경로·스키마 원본, database/schema.sql은 DDL 원본. 자료형/필수값 검증은 서버 책임.
+React OWNER web, Flutter STAFF app → HTTPS JSON /api/v1 → Java 21 LTS Spring Boot/Security/JPA (DEC-01, 팀 승인 PENDING) → MySQL. 비공개 사진 저장, 서버 scheduler. Docker/GitHub Actions; 배포 플랫폼 미정. api/openapi.yaml은 경로·스키마 원본, database/schema.sql은 DDL 원본. 자료형/필수값 검증은 서버 책임.
 백엔드 개발 구조는 도메인 중심 패키지 및 Controller → Service → Repository 계층 분리를 적용하는 팀 공통 기준안으로 정의한다. 세부 규칙은 AGENTS.md 및 docs/development-conventions.md를 참조한다(DEC-13, 팀 승인 PENDING). 기존 DB/API 계약과 P1~P4 담당 범위는 변경하지 않는다.
 
 ## 3. 구현 순서
